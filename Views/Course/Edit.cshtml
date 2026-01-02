@@ -1,0 +1,27 @@
+﻿@model Course
+
+<h3>Edit Course</h3>
+
+<input type="hidden" id="Id" value="@Model.Id" />
+
+<div class="mb-3">
+    <label>Course Name</label>
+    <input id="CourseName" class="form-control" value="@Model.CourseName" />
+</div>
+
+<div class="mb-3">
+    <label>Fees</label>
+    <input id="Fees" type="number" class="form-control" value="@Model.Fees" />
+</div>
+
+<div class="mb-3">
+    <label>Duration</label>
+    <input id="Duration" class="form-control" value="@Model.Duration" />
+</div>
+
+<button class="btn btn-primary" onclick="updateCourse()">Update</button>
+<a asp-action="Index" class="btn btn-secondary">Back</a>
+
+@section Scripts {
+    <script src="~/js/course.js"></script>
+}

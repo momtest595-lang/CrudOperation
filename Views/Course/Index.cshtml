@@ -1,0 +1,30 @@
+﻿@{
+    ViewData["Title"] = "Course List";
+}
+
+<h3 class="mb-3">Course Management</h3>
+
+<div class="row mb-3">
+    <div class="col-md-6">
+        <input type="text" id="searchBox" class="form-control" placeholder="Search Course..." />
+    </div>
+    <div class="col-md-6 text-end">
+        <a asp-action="Create" class="btn btn-success">+ Add Course</a>
+    </div>
+</div>
+
+<table class="table table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>Name</th>
+            <th>Fees</th>
+            <th>Duration</th>
+            <th style="width:160px">Action</th>
+        </tr>
+    </thead>
+    <tbody id="courseTable"></tbody>
+</table>
+
+@section Scripts {
+    <script src="~/js/course.js"></script>
+}

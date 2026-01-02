@@ -1,0 +1,70 @@
+﻿@model IEnumerable<Student>
+@{
+    ViewData["Title"] = "Student Management";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h3 class="fw-bold">Students</h3>
+    <a asp-action="Create" class="btn btn-success">+ Add Student</a>
+</div>
+
+<!-- ================= SEARCH BAR ================= -->
+<form method="get" asp-action="Index" class="row g-2 mb-4">
+    <div class="col-md-10">
+        <input type="text"
+               name="searchText"
+               value="@ViewBag.SearchText"
+               class="form-control"
+               placeholder="Search by Name or City..." />
+    </div>
+    <div class="col-md-2 d-grid">
+        <button type="submit" class="btn btn-primary">
+            Search
+        </button>
+    </div>
+</form>
+
+<!-- ================= STUDENT TABLE ================= -->
+<table class="table table-hover table-bordered shadow-sm">
+    <thead class="table-primary">
+        <tr>
+            <th>Name</th>
+            <th>Age</th>
+            <th>City</th>
+            <th>Images</th>
+            <th style="width:180px">Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (!Model.Any())
+        {
+            <tr>
+                <td colspan="5" class="text-center text-muted">
+                    No students found
+                </td>
+            </tr>
+        }
+        else
+        {
+            foreach (var student in Model)
+            {
+                <tr>
+                    <td>@student.Name</td>
+                    <td>@student.Age</td>
+                    <td>@student.City</td>
+                    <td>
+                        @if (!string.IsNullOrEmpty(student.ImagePaths))
+                        {
+                            var imgs = student.ImagePaths.Split(',');
+                            <img src="~/images/@imgs[0]" width="50" class="rounded" />
+                        }
+                    </td>
+                    <td>
+                        <a asp-action="Edit" asp-route-id="@student.Id" class="btn btn-sm btn-warning">Edit</a>
+                        <a asp-action="Delete" asp-route-id="@student.Id" class="btn btn-sm btn-danger">Delete</a>
+                    </td>
+                </tr>
+            }
+        }
+    </tbody>
+</table>

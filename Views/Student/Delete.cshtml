@@ -1,0 +1,65 @@
+﻿@model Student
+@{
+    ViewData["Title"] = "Delete Student";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-lg border-0">
+            <div class="card-header bg-danger text-white">
+                <h4 class="mb-0">Confirm Delete</h4>
+            </div>
+
+            <div class="card-body">
+                <p class="text-muted">
+                    Are you sure you want to delete the following student?
+                </p>
+
+                <ul class="list-group mb-3">
+                    <li class="list-group-item">
+                        <strong>Name:</strong> @Model.Name
+                    </li>
+                    <li class="list-group-item">
+                        <strong>Age:</strong> @Model.Age
+                    </li>
+                    <li class="list-group-item">
+                        <strong>City:</strong> @Model.City
+                    </li>
+                </ul>
+
+                <!-- EXISTING IMAGES PREVIEW -->
+                @if (!string.IsNullOrEmpty(Model.ImagePaths))
+                {
+                    var images = Model.ImagePaths.Split(',');
+
+                    <label class="form-label fw-bold">Images</label>
+                    <div class="row g-3 mb-3">
+                        @foreach (var img in images)
+                        {
+                            <div class="col-4 text-center">
+                                <img src="~/images/@img"
+                                     class="img-thumbnail"
+                                     style="height:100px;object-fit:cover;" />
+                            </div>
+                        }
+                    </div>
+                }
+
+                <form asp-action="Delete" method="post">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" asp-for="Id" />
+
+                    <div class="d-flex justify-content-between">
+                        <a asp-action="Index" class="btn btn-outline-secondary">
+                            Cancel
+                        </a>
+
+                        <button type="submit" class="btn btn-danger">
+                            Yes, Delete
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
